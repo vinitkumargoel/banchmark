@@ -1,7 +1,8 @@
 import type { JSX } from "react";
 import Link from "next/link";
 import { BrandGlyph } from "@/components/benchmark/Icons";
-import { AGENTS, FILE_ORDER } from "@/lib/benchmark-data";
+import { ProviderMark } from "@/components/benchmark/Logos";
+import { AGENTS, FILE_ORDER, PROV_ORDER } from "@/lib/benchmark-data";
 
 interface Benchmark {
   slug: string;
@@ -10,6 +11,14 @@ interface Benchmark {
   state: "live" | "drafting" | "queued";
   meta: { label: string; value: string }[];
   href?: string;
+  providers?: string[];
+}
+
+function orderedProviders(): string[] {
+  const present = new Set(AGENTS.map((a) => a.provider));
+  return PROV_ORDER.filter((p) => present.has(p)).concat(
+    [...present].filter((p) => !PROV_ORDER.includes(p)),
+  );
 }
 
 const BENCHMARKS: Benchmark[] = [
@@ -17,7 +26,7 @@ const BENCHMARKS: Benchmark[] = [
     slug: "helixgrc",
     title: "HelixGRC — Agent Workbench",
     description:
-      "Fifteen frontend agents asked to build the same GRC application from a fixed spec. Source, tasks, and per-agent build status.",
+      "Frontend agents asked to build the same GRC application from a fixed spec. Source, tasks, and per-agent build status.",
     state: "live",
     meta: [
       { label: "models", value: String(AGENTS.length) },
@@ -28,6 +37,7 @@ const BENCHMARKS: Benchmark[] = [
       { label: "documents", value: String(FILE_ORDER.length) },
     ],
     href: "/helixgrc",
+    providers: orderedProviders(),
   },
   {
     slug: "ledgerops",
@@ -68,6 +78,15 @@ function BenchmarkCard({ b }: { b: Benchmark }): JSX.Element {
         </span>
       </div>
       <p className="bench-desc">{b.description}</p>
+      {b.providers && b.providers.length > 0 && (
+        <div className="bench-providers" aria-label="Participating providers">
+          {b.providers.map((p) => (
+            <span className="bench-plogo" key={p} title={p} aria-label={p}>
+              <ProviderMark provider={p} />
+            </span>
+          ))}
+        </div>
+      )}
       <div className="bench-meta">
         {b.meta.map((m) => (
           <span key={m.label}>

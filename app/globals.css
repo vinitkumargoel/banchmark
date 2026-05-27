@@ -231,6 +231,11 @@ a{color:inherit}
   padding:3px 8px;border-radius:4px;color:var(--ink-3);border:1px solid var(--line-2)}
 .bench-state.live{color:var(--accent);border-color:var(--accent)}
 .bench-desc{font-size:13px;line-height:1.55;color:var(--ink-2);margin:0 0 14px}
+.bench-providers{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 14px}
+.bench-plogo{display:grid;place-items:center;width:24px;height:24px;
+  border:1px solid var(--line-2);border-radius:6px;background:var(--surface-2);color:var(--ink-2)}
+.bench-plogo svg{width:14px;height:14px;display:block}
+.bench-card:hover .bench-plogo{border-color:var(--line-strong)}
 .bench-meta{display:flex;flex-wrap:wrap;gap:14px;font-family:var(--font-mono);font-size:10.5px;color:var(--ink-3);
   padding-top:11px;border-top:1px solid var(--line)}
 .bench-meta b{color:var(--ink-2);font-weight:500}
