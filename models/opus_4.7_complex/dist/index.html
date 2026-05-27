@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <title>HelixGRC — The control plane for your compliance program</title>
+    <!-- Pre-mount theme + density script: set data-theme / data-density before React mounts
+         so there is no flash of the wrong theme on reload. Mirrors useUiStore persistence. -->
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('helixgrc-ui');
+          var theme = 'system';
+          var density = 'comfortable';
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            var s = parsed && parsed.state ? parsed.state : null;
+            if (s) {
+              if (s.theme) theme = s.theme;
+              if (s.density) density = s.density;
+            }
+          }
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var resolved = theme === 'system' ? (prefersDark ? 'dark' : 'light') : theme;
+          document.documentElement.setAttribute('data-theme', resolved);
+          document.documentElement.setAttribute('data-density', density);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+          document.documentElement.setAttribute('data-density', 'comfortable');
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-BYqFCEM5.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DUmaQdkp.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

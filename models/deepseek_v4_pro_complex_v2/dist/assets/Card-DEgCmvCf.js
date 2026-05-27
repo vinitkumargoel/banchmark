@@ -1,0 +1,1 @@
+import{E as e,M as t,N as n,c as r}from"./index-BJ5_ivtN.js";var i=n(t(),1),a=r(),o=(0,i.forwardRef)(({padding:t=!0,className:n,children:r,...i},o)=>(0,a.jsx)(`div`,{ref:o,className:e(`rounded-[var(--radius-card)] border border-border-subtle bg-bg-surface`,t&&`p-[var(--density-card-padding)]`,n),...i,children:r}));o.displayName=`Card`;export{o as t};

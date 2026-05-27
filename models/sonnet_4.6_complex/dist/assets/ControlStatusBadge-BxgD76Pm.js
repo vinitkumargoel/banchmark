@@ -1,0 +1,1 @@
+import{S as e}from"./index-B1LXUJhF.js";import{t}from"./Badge-5hhRuwUI.js";import{t as n}from"./types-CmHYuwC9.js";var r=e(),i={not_started:`default`,in_progress:`info`,implemented:`success`,needs_review:`warning`,failing:`danger`};function a({status:e}){return(0,r.jsx)(t,{variant:i[e],children:n[e]})}export{a as t};

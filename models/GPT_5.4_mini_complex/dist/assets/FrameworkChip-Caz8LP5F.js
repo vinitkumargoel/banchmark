@@ -1,0 +1,1 @@
+import{k as r,B as o}from"./index-HoU9MEqW.js";const a={soc2:"SOC 2",iso27001:"ISO 27001",hipaa:"HIPAA",gdpr:"GDPR",pci_dss:"PCI DSS"};function n({keyName:s}){return r.jsx(o,{tone:"neutral",children:a[s]})}export{n as F};

@@ -1,0 +1,272 @@
+/* file: src/index.css
+   HelixGRC design tokens, base layer, density + print + a11y.
+   Single Tailwind import; tokens declared as CSS variables for light/dark. */
+@import "tailwindcss";
+
+/* ----------------------------------------------------------------------------
+   Raw design tokens — light (default) and dark. Referenced by the @theme block
+   below so Tailwind utilities (bg-surface, text-primary, …) resolve per theme.
+---------------------------------------------------------------------------- */
+:root,
+:root[data-theme="light"] {
+  --bg-app: #fafaf9;
+  --bg-surface: #ffffff;
+  --bg-surface-2: #f5f5f4;
+  --bg-overlay: rgba(24, 24, 27, 0.4);
+
+  --border-subtle: #e7e5e4;
+  --border: #d6d3d1;
+  --border-strong: #a8a29e;
+
+  --text-primary: #18181b;
+  --text-secondary: #52525b;
+  --text-tertiary: #a1a1aa;
+  --text-disabled: #d4d4d8;
+
+  --accent: #1e293b;
+  --accent-hover: #0f172a;
+  --accent-fg: #ffffff;
+  --focus-ring: #4f46e5;
+
+  --success-bg: #ecfdf5;
+  --success-fg: #047857;
+  --warning-bg: #fffbeb;
+  --warning-fg: #b45309;
+  --danger-bg: #fef2f2;
+  --danger-fg: #b91c1c;
+  --info-bg: #eff6ff;
+  --info-fg: #1d4ed8;
+
+  --severity-critical: #991b1b;
+  --severity-high: #c2410c;
+  --severity-medium: #a16207;
+  --severity-low: #4d7c0f;
+
+  --elev-pop: 0 1px 2px rgb(0 0 0 / 0.04);
+}
+
+:root[data-theme="dark"] {
+  --bg-app: #0a0a0a;
+  --bg-surface: #131316;
+  --bg-surface-2: #1c1c20;
+  --bg-overlay: rgba(0, 0, 0, 0.6);
+
+  --border-subtle: #27272a;
+  --border: #3f3f46;
+  --border-strong: #52525b;
+
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  --text-tertiary: #71717a;
+  --text-disabled: #3f3f46;
+
+  --accent: #e4e4e7;
+  --accent-hover: #fafafa;
+  --accent-fg: #18181b;
+  --focus-ring: #818cf8;
+
+  --success-bg: rgba(52, 211, 153, 0.12);
+  --success-fg: #34d399;
+  --warning-bg: rgba(251, 191, 36, 0.12);
+  --warning-fg: #fbbf24;
+  --danger-bg: rgba(248, 113, 113, 0.12);
+  --danger-fg: #f87171;
+  --info-bg: rgba(96, 165, 250, 0.12);
+  --info-fg: #60a5fa;
+
+  --severity-critical: #f87171;
+  --severity-high: #fb923c;
+  --severity-medium: #facc15;
+  --severity-low: #a3e635;
+
+  --elev-pop: 0 1px 2px rgb(0 0 0 / 0.5);
+}
+
+/* Density tokens — comfortable default; compact tightens rows + card padding. */
+:root,
+:root[data-density="comfortable"] {
+  --row-h: 44px;
+  --card-pad: 16px;
+}
+:root[data-density="compact"] {
+  --row-h: 32px;
+  --card-pad: 12px;
+}
+
+/* ----------------------------------------------------------------------------
+   Tailwind theme mapping. `inline` so utilities reference the dynamic vars
+   directly (they swap with data-theme), and the static radius/font scales too.
+---------------------------------------------------------------------------- */
+@theme inline {
+  --color-app: var(--bg-app);
+  --color-surface: var(--bg-surface);
+  --color-surface-2: var(--bg-surface-2);
+  --color-overlay: var(--bg-overlay);
+
+  --color-subtle: var(--border-subtle);
+  --color-default: var(--border);
+  --color-strong: var(--border-strong);
+
+  --color-primary: var(--text-primary);
+  --color-secondary: var(--text-secondary);
+  --color-tertiary: var(--text-tertiary);
+  --color-disabled: var(--text-disabled);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-fg);
+  --color-focus: var(--focus-ring);
+
+  --color-success: var(--success-fg);
+  --color-success-soft: var(--success-bg);
+  --color-warning: var(--warning-fg);
+  --color-warning-soft: var(--warning-bg);
+  --color-danger: var(--danger-fg);
+  --color-danger-soft: var(--danger-bg);
+  --color-info: var(--info-fg);
+  --color-info-soft: var(--info-bg);
+
+  --color-sev-critical: var(--severity-critical);
+  --color-sev-high: var(--severity-high);
+  --color-sev-medium: var(--severity-medium);
+  --color-sev-low: var(--severity-low);
+
+  --radius-chip: 4px;
+  --radius-control: 6px;
+  --radius-card: 8px;
+  --radius-modal: 12px;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "JetBrains Mono", Menlo, monospace;
+
+  --shadow-pop: var(--elev-pop);
+}
+
+/* ----------------------------------------------------------------------------
+   Base layer
+---------------------------------------------------------------------------- */
+@layer base {
+  * {
+    border-color: var(--border-subtle);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Numbers, dates, IDs use tabular figures via this helper class. */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Visible 2px focus ring on keyboard navigation. */
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* Overline / label text style. */
+  .overline {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--focus-ring) 24%, transparent);
+  }
+
+  /* Themed scrollbars. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--border);
+    border-radius: 8px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+}
+
+/* Screen-reader-only utility. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.focus\:not-sr-only:focus,
+.focus-within\:not-sr-only:focus-within {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: inherit;
+  margin: inherit;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+
+/* ----------------------------------------------------------------------------
+   Reduced motion — collapse all non-essential animation.
+---------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   Print — hide app chrome, expand content. Used by Reports.
+---------------------------------------------------------------------------- */
+@media print {
+  :root {
+    --bg-app: #ffffff;
+    --bg-surface: #ffffff;
+  }
+  body {
+    background: #ffffff;
+  }
+  [data-print="hide"] {
+    display: none !important;
+  }
+  [data-print="expand"] {
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+  .print-full {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}

@@ -1,0 +1,1 @@
+import{r as o,j as t,d as p}from"./index-XWr82BNR.js";const c=o.forwardRef(({padding:r=!0,className:a,children:s,...d},e)=>t.jsx("div",{ref:e,className:p("bg-[var(--bg-surface)] border border-[var(--border-subtle)] radius-card",r&&"p-[var(--card-padding,16px)]",a),...d,children:s}));c.displayName="Card";export{c as C};

@@ -1,0 +1,1 @@
+import{w as e}from"./index-BCQtkfjQ.js";import{C as t}from"./Card-DcTV2vuy.js";function o(){return e.jsxs(t,{children:[e.jsx("h1",{className:"text-2xl font-semibold",children:"Help"}),e.jsx("p",{className:"mt-2 text-sm text-[var(--text-secondary)]",children:"Use ⌘K for command palette, press ? for shortcuts, and open Reports for print-ready exports."})]})}export{o as HelpPage};

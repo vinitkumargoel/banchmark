@@ -1,0 +1,1 @@
+import{D as e,P as t}from"./index--yTKX1O4.js";import{n}from"./frameworkLabels-fzvofkHv.js";var r=t();function i({mappings:t,limit:i=3}){return(0,r.jsx)(`span`,{className:`flex flex-wrap gap-1`,children:[...new Set(t.map(e=>e.frameworkKey))].slice(0,i).map(t=>(0,r.jsx)(e,{children:n[t]},t))})}export{i as t};

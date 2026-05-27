@@ -1,0 +1,1 @@
+import{r as t,n as o}from"./index-Dgd9OWPi.js";function a(){const[r,e]=t.useState(!1);if(r)throw new Error("Dev test error");return o.jsx("button",{type:"button",className:"sr-only",onClick:()=>e(!0),"aria-label":"Trigger route error",children:"Trigger route error"})}export{a as D};

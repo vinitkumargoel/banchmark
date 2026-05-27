@@ -1,0 +1,1 @@
+import{n as e}from"./index-Dgd9OWPi.js";function l({title:t,description:s,actions:a}){return e.jsxs("div",{className:"flex flex-wrap items-start justify-between gap-4",children:[e.jsxs("div",{children:[e.jsx("h1",{className:"title-page",children:t}),s?e.jsx("p",{className:"mt-1 text-sm text-[var(--text-secondary)]",children:s}):null]}),a]})}export{l as P};

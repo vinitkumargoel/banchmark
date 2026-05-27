@@ -1,0 +1,1 @@
+var e={not_started:`Not Started`,in_progress:`In Progress`,implemented:`Implemented`,needs_review:`Needs Review`,failing:`Failing`},t={identified:`Identified`,assessed:`Assessed`,mitigating:`Mitigating`,accepted:`Accepted`,closed:`Closed`},n={soc2:`SOC 2`,iso27001:`ISO 27001`,hipaa:`HIPAA`,gdpr:`GDPR`,pci_dss:`PCI DSS`};export{n,t as r,e as t};

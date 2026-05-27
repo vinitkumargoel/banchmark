@@ -1,0 +1,1 @@
+function e(e){throw Error(`Unhandled discriminant: ${String(e)}`)}export{e as t};

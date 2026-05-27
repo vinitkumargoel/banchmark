@@ -1,0 +1,1 @@
+import{w as r,B as n}from"./index-BCQtkfjQ.js";function i(e){return e==="implemented"||e==="current"||e==="closed"?"success":e==="failing"||e==="expired"?"danger":e==="needs_review"||e==="expiring_soon"?"warning":e==="in_progress"||e==="assessed"?"info":"default"}function d({status:e}){return r.jsx(n,{tone:i(e),children:e.replace(/_/g," ")})}export{d as S};

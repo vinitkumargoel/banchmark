@@ -1,0 +1,1 @@
+import{P as e,T as t}from"./index--yTKX1O4.js";var n=e();function r(){return(0,n.jsxs)(`div`,{className:`page`,children:[(0,n.jsx)(`h1`,{className:`page-title`,children:`Help`}),(0,n.jsx)(t,{children:(0,n.jsx)(`p`,{children:`Contact your HelixGRC workspace admin for auditor access, framework setup, and evidence connector support.`})})]})}export{r as default};

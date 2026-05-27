@@ -1,0 +1,1 @@
+import{P as e,j as t,k as n}from"./index--yTKX1O4.js";var r=e();function i({id:e,avatar:i=!0}){let a=t(t=>t.people[e]);return a?(0,r.jsxs)(`span`,{className:`inline-flex items-center gap-2`,children:[i?(0,r.jsx)(n,{name:a.name,size:`sm`}):null,a.name]}):(0,r.jsx)(`span`,{className:`text-[var(--text-tertiary)]`,children:`Unassigned`})}export{i as t};

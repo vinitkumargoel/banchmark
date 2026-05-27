@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>HelixGRC</title>
+    <script>
+      (function () {
+        var storageKey = "helixgrc-ui";
+        var density = "comfortable";
+        var theme = "system";
+        try {
+          var raw = localStorage.getItem(storageKey);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            var state = parsed && parsed.state ? parsed.state : null;
+            if (state && typeof state.density === "string") {
+              density = state.density;
+            }
+            if (state && typeof state.theme === "string") {
+              theme = state.theme;
+            }
+          }
+        } catch (_error) {}
+        var resolved =
+          theme === "system"
+            ? window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light"
+            : theme;
+        document.documentElement.dataset.theme = resolved;
+        document.documentElement.dataset.density = density;
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

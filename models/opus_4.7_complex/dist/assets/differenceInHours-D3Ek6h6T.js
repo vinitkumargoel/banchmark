@@ -1,0 +1,1 @@
+import{S as e,_ as t,g as n}from"./index-BYqFCEM5.js";function r(r,i,a){let[o,s]=t(a?.in,r,i),c=(o-+s)/e;return n(a?.roundingMethod)(c)}export{r as t};

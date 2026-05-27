@@ -1,0 +1,1 @@
+import{w as r}from"./index-BCQtkfjQ.js";function e({value:s}){return r.jsx("div",{className:"h-2 w-full rounded-full bg-[var(--bg-surface-2)]",children:r.jsx("div",{className:"h-2 rounded-full bg-[var(--accent)]",style:{width:`${Math.max(0,Math.min(s,100))}%`}})})}export{e as P};

@@ -1,0 +1,1 @@
+import{B as e,P as t,U as n}from"./index--yTKX1O4.js";var r=n(e(),1);t();function i(){let[e,t]=(0,r.useState)(!1);if(e)throw Error(`Dev-only route error boundary check`);return null}export{i as t};

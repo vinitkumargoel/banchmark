@@ -1,0 +1,1 @@
+import{C as e,Gt as t,Ht as n}from"./index-BYqFCEM5.js";var r=t(n(),1);function i(){let t=e(e=>e.people);return(0,r.useMemo)(()=>new Map(t.map(e=>[e.id,e])),[t])}export{i as t};

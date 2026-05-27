@@ -1,0 +1,1 @@
+import{w as r,B as s}from"./index-BCQtkfjQ.js";function t({values:a}){return r.jsx("div",{className:"flex flex-wrap gap-1",children:a.map(e=>r.jsx(s,{tone:"default",children:e.toUpperCase()},e))})}export{t as F};

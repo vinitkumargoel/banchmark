@@ -1,0 +1,1 @@
+function r(e){throw new Error(`Unhandled status: ${e}`)}function t(e){switch(e){case"scoping":return"Scoping";case"fieldwork":return"Fieldwork";case"remediation":return"Remediation";case"issued":return"Issued";case"closed":return"Closed";default:return r(e)}}export{t as a};

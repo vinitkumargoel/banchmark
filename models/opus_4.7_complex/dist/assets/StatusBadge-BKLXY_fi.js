@@ -1,0 +1,1 @@
+import{Ft as e,et as t}from"./index-BYqFCEM5.js";var n=e();function r({meta:e}){return(0,n.jsx)(t,{tone:e.badge,leadingDot:!0,children:e.label})}export{r as t};

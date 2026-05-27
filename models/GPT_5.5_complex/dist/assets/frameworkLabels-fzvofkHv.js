@@ -1,0 +1,1 @@
+var e={soc2:`SOC 2`,iso27001:`ISO 27001`,hipaa:`HIPAA`,gdpr:`GDPR`,pci_dss:`PCI-DSS`};function t(t){return e[t]}export{e as n,t};

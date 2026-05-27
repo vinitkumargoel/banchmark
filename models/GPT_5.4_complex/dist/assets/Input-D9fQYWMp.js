@@ -1,0 +1,1 @@
+import{r as a,n as o,h as s}from"./index-Dgd9OWPi.js";const x=a.forwardRef(function({className:r,...t},e){return o.jsx("input",{ref:e,className:s("focus-ring h-9 w-full rounded-[var(--radius-control)] border border-[var(--border)] bg-[var(--bg-surface)] px-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)]",r),...t})});export{x as I};

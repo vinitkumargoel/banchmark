@@ -1,0 +1,322 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Design Tokens – Light Theme (default)
+   ============================================================ */
+:root,
+[data-theme="light"] {
+  --bg-app: #fafaf9;
+  --bg-surface: #ffffff;
+  --bg-surface-2: #f5f5f4;
+  --bg-overlay: rgba(24, 24, 27, 0.4);
+  --border-subtle: #e7e5e4;
+  --border: #d6d3d1;
+  --border-strong: #a8a29e;
+  --text-primary: #18181b;
+  --text-secondary: #52525b;
+  --text-tertiary: #a1a1aa;
+  --text-disabled: #d4d4d8;
+  --accent: #1e293b;
+  --accent-hover: #0f172a;
+  --accent-fg: #ffffff;
+  --focus-ring: #4f46e5;
+  --link: #2563eb;
+  --success-bg: #ecfdf5;
+  --success-fg: #047857;
+  --warning-bg: #fffbeb;
+  --warning-fg: #b45309;
+  --danger-bg: #fef2f2;
+  --danger-fg: #b91c1c;
+  --info-bg: #eff6ff;
+  --info-fg: #1d4ed8;
+  --severity-critical: #991b1b;
+  --severity-high: #c2410c;
+  --severity-medium: #a16207;
+  --severity-low: #4d7c0f;
+}
+
+/* ============================================================
+   Design Tokens – Dark Theme
+   ============================================================ */
+[data-theme="dark"] {
+  --bg-app: #0a0a0a;
+  --bg-surface: #131316;
+  --bg-surface-2: #1c1c20;
+  --bg-overlay: rgba(0, 0, 0, 0.6);
+  --border-subtle: #27272a;
+  --border: #3f3f46;
+  --border-strong: #52525b;
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  --text-tertiary: #71717a;
+  --text-disabled: #3f3f46;
+  --accent: #e4e4e7;
+  --accent-hover: #f4f4f5;
+  --accent-fg: #18181b;
+  --focus-ring: #6366f1;
+  --link: #60a5fa;
+  --success-bg: rgba(4, 120, 87, 0.12);
+  --success-fg: #34d399;
+  --warning-bg: rgba(180, 83, 9, 0.12);
+  --warning-fg: #fbbf24;
+  --danger-bg: rgba(185, 28, 28, 0.12);
+  --danger-fg: #f87171;
+  --info-bg: rgba(29, 78, 216, 0.12);
+  --info-fg: #60a5fa;
+  --severity-critical: #fca5a5;
+  --severity-high: #fb923c;
+  --severity-medium: #fbbf24;
+  --severity-low: #86efac;
+}
+
+/* ============================================================
+   Density Tokens
+   ============================================================ */
+[data-density="compact"] {
+  --row-height: 32px;
+  --card-padding: 12px;
+  --spacing-base: 6px;
+}
+
+[data-density="comfortable"],
+:root {
+  --row-height: 44px;
+  --card-padding: 16px;
+  --spacing-base: 10px;
+}
+
+/* ============================================================
+   Base Resets — inside @layer base so Tailwind utilities win
+   ============================================================ */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+      "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  /* Links inherit parent color by default — utility classes override this */
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Headings reset — Tailwind utility text-* classes will override */
+  h1, h2, h3, h4, h5, h6 {
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--text-primary);
+  }
+
+  p {
+    margin: 0;
+  }
+
+  code, kbd, pre {
+    font-family: ui-monospace, "JetBrains Mono", Menlo, Monaco,
+      "Courier New", monospace;
+    font-size: 0.85em;
+  }
+
+  /* Tables */
+  table {
+    border-collapse: collapse;
+  }
+
+  /* Remove default button styles (buttons handle their own styling) */
+  button {
+    cursor: pointer;
+  }
+}
+
+/* ============================================================
+   Focus Ring — intentionally unlayered so it always applies
+   ============================================================ */
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* ============================================================
+   Screen Reader Only
+   ============================================================ */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Skip-to-content link becomes visible when focused */
+.sr-only:focus {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 9999;
+  width: auto;
+  height: auto;
+  padding: 8px 16px;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 2px solid var(--focus-ring);
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ============================================================
+   Animations
+   ============================================================ */
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes toast-slide-up {
+  from { transform: translateY(8px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes route-enter {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-skeleton {
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+  background-color: var(--bg-surface-2);
+}
+
+.animate-spin {
+  animation: spin 0.7s linear infinite;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.18s ease;
+}
+
+.animate-toast-in {
+  animation: toast-slide-up 0.2s ease;
+}
+
+.animate-route-enter {
+  animation: route-enter 0.18s ease;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-skeleton,
+  .animate-spin,
+  .animate-fade-in,
+  .animate-toast-in,
+  .animate-route-enter {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   Scrollbar Styles
+   ============================================================ */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
+
+/* ============================================================
+   Tabular numbers for dates / IDs / metrics
+   ============================================================ */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================
+   Print Styles
+   ============================================================ */
+@media print {
+  .no-print { display: none !important; }
+
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  /* Hide sidebar, header, and all nav chrome */
+  aside,
+  header,
+  nav,
+  [data-print-hide] {
+    display: none !important;
+  }
+
+  /* Expand main content full width */
+  main {
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  /* Expand tables */
+  table {
+    width: 100% !important;
+    page-break-inside: auto;
+  }
+
+  tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+}

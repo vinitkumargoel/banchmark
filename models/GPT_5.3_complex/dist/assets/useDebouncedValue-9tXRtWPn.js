@@ -1,0 +1,1 @@
+import{O as o}from"./index-BCQtkfjQ.js";function c(e,t=150){const[n,r]=o.useState(e);return o.useEffect(()=>{const u=window.setTimeout(()=>r(e),t);return()=>window.clearTimeout(u)},[e,t]),n}export{c as u};
