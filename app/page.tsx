@@ -24,9 +24,9 @@ function orderedProviders(): string[] {
 const BENCHMARKS: Benchmark[] = [
   {
     slug: "helixgrc",
-    title: "HelixGRC — Agent Workbench",
+    title: "HelixGRC — Governance Workbench",
     description:
-      "Frontend agents asked to build the same GRC application from a fixed spec. Source, tasks, and per-agent build status.",
+      "Frontend agents asked to build the same multi-page GRC workbench from a fixed spec. Source, tasks, and per-agent build status.",
     state: "live",
     meta: [
       { label: "models", value: String(AGENTS.length) },
@@ -34,34 +34,10 @@ const BENCHMARKS: Benchmark[] = [
         label: "providers",
         value: String(new Set(AGENTS.map((a) => a.provider)).size),
       },
-      { label: "documents", value: String(FILE_ORDER.length) },
+      { label: "spec files", value: String(FILE_ORDER.length) },
     ],
     href: "/helixgrc",
     providers: orderedProviders(),
-  },
-  {
-    slug: "ledgerops",
-    title: "LedgerOps — Reconciliation Suite",
-    description:
-      "Audit-trail and double-entry reconciliation flows. Benchmark currently being authored.",
-    state: "drafting",
-    meta: [
-      { label: "models", value: "—" },
-      { label: "providers", value: "—" },
-      { label: "documents", value: "—" },
-    ],
-  },
-  {
-    slug: "atlas-pir",
-    title: "Atlas PIR — Incident Review",
-    description:
-      "Multi-page incident postmortem builder with timelines, RCA trees, and stakeholder views.",
-    state: "queued",
-    meta: [
-      { label: "models", value: "—" },
-      { label: "providers", value: "—" },
-      { label: "documents", value: "—" },
-    ],
   },
 ];
 
@@ -124,22 +100,23 @@ export default function HomePage(): JSX.Element {
           </span>
           <span className="txt">
             <span className="mark">
-              Helix<b>GRC</b>
+              Vinit <b>Kumar</b>
             </span>
-            <span className="sub">Frontend Agent Benchmark Suite</span>
+            <span className="sub">Frontend Agent Benchmark</span>
           </span>
         </span>
       </header>
       <main className="hub-main">
         <span className="hub-eyebrow">Benchmark Index</span>
         <h1>
-          Frontend agent benchmarks <b>for governance workflows.</b>
+          Real frontend builds, <b>run model by model.</b>
         </h1>
         <p className="lede">
-          A small collection of self-contained build specs we run language models
-          against. Each benchmark fixes the stack, the design tokens, and the
-          acceptance criteria — then asks every model to ship the same product. Pick
-          one to browse the spec, the task slices, and what every model produced.
+          A personal suite of self-contained frontend build specs run against every
+          serious coding model. Each benchmark fixes the stack, the design tokens,
+          and the acceptance criteria — then ships exactly what each model produced.
+          Pick a benchmark to browse the spec, the task slices, and the diff between
+          models on the same real application.
         </p>
 
         <section className="hub-section">
@@ -173,9 +150,9 @@ export default function HomePage(): JSX.Element {
         )}
       </main>
       <footer className="hub-foot">
-        <span>HelixGRC Bench · v0.1</span>
+        <span>Vinit Kumar · Frontend Agent Benchmark · v0.1</span>
         <span className="r">
-          <span>internal preview</span>
+          <span>more benchmarks landing as they ship</span>
         </span>
       </footer>
     </div>
