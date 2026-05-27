@@ -12,5 +12,6 @@ export const PROV_ORDER: string[] = [
   "DeepSeek",
   "Alibaba",
   "MiniMax",
+  "Xiaomi",
   "Unknown",
 ];

@@ -1,0 +1,1 @@
+import{_ as e}from"./index-COZ9izir.js";var t=e();function n(){return(0,t.jsxs)(`div`,{className:`p-6`,children:[(0,t.jsx)(`h1`,{className:`text-xl font-semibold text-[var(--text-primary)]`,children:`Help`}),(0,t.jsx)(`p`,{className:`text-[13px] text-[var(--text-secondary)] mt-1`,children:`Help center coming soon`})]})}export{n as default};

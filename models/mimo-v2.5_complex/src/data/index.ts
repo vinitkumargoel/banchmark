@@ -1,0 +1,12 @@
+export { people } from './people';
+export { frameworks } from './frameworks';
+export { controls } from './controls';
+export { evidence } from './evidence';
+export { risks } from './risks';
+export { vendors } from './vendors';
+export { audits } from './audits';
+export { incidents } from './incidents';
+export { policies } from './policies';
+export { trainings } from './trainings';
+export { tasks } from './tasks';
+export { activity } from './activity';

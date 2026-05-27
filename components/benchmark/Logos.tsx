@@ -49,6 +49,13 @@ const MiniMax = (): JSX.Element => (
   </svg>
 );
 
+const Xiaomi = (): JSX.Element => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinejoin="round" aria-hidden>
+    <polygon points="12,3.5 19.5,7.75 19.5,16.25 12,20.5 4.5,16.25 4.5,7.75" />
+    <circle cx={12} cy={12} r={2.4} />
+  </svg>
+);
+
 const Unknown = (): JSX.Element => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden>
     <rect x={5} y={5} width={14} height={14} rx={3} />
@@ -63,6 +70,7 @@ export const PROVIDER_MARKS: Record<string, () => JSX.Element> = {
   DeepSeek,
   Alibaba,
   MiniMax,
+  Xiaomi,
   Unknown,
 };
 

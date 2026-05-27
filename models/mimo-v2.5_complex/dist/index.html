@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HelixGRC</title>
+    <script>
+      (function () {
+        try {
+          var stored = JSON.parse(localStorage.getItem('helixgrc-ui') || '{}');
+          var theme = stored.state && stored.state.theme ? stored.state.theme : 'system';
+          var resolved = theme;
+          if (theme === 'system') {
+            resolved = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          document.documentElement.setAttribute('data-theme', resolved);
+          var density = (stored.state && stored.state.density) || 'comfortable';
+          document.documentElement.setAttribute('data-density', density);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+          document.documentElement.setAttribute('data-density', 'comfortable');
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-COZ9izir.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DaZp8UKe.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

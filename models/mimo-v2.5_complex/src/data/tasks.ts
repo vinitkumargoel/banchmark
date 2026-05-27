@@ -1,0 +1,90 @@
+import type { Task, TaskState, Priority } from '../types';
+
+interface TaskDef {
+  title: string;
+  state: TaskState;
+  assigneeId: string;
+  priority: Priority;
+  entityType: string;
+  entityId: string;
+  dueDaysFromNow: number;
+}
+
+const taskDefs: TaskDef[] = [
+  { title: 'Complete MFA rollout for admin accounts', state: 'in_progress', assigneeId: 'p5', priority: 'high', entityType: 'control', entityId: 'ctrl-015', dueDaysFromNow: 7 },
+  { title: 'Update firewall rules documentation', state: 'todo', assigneeId: 'p9', priority: 'medium', entityType: 'control', entityId: 'ctrl-019', dueDaysFromNow: 14 },
+  { title: 'Submit SOC 2 evidence package', state: 'in_progress', assigneeId: 'p2', priority: 'critical', entityType: 'audit', entityId: 'audit-01', dueDaysFromNow: 5 },
+  { title: 'Complete ISO 27001 scope update', state: 'todo', assigneeId: 'p7', priority: 'high', entityType: 'audit', entityId: 'audit-02', dueDaysFromNow: 10 },
+  { title: 'Vendor risk assessment for Snowflake', state: 'in_progress', assigneeId: 'p12', priority: 'medium', entityType: 'vendor', entityId: 'vendor-03', dueDaysFromNow: 20 },
+  { title: 'Conduct quarterly access review', state: 'blocked', assigneeId: 'p2', priority: 'high', entityType: 'control', entityId: 'ctrl-017', dueDaysFromNow: 3 },
+  { title: 'Remediate vulnerability scan findings', state: 'in_progress', assigneeId: 'p8', priority: 'high', entityType: 'control', entityId: 'ctrl-020', dueDaysFromNow: 10 },
+  { title: 'Update incident response plan v4', state: 'todo', assigneeId: 'p15', priority: 'medium', entityType: 'policy', entityId: 'policy-04', dueDaysFromNow: 30 },
+  { title: 'Complete HIPAA training assignments', state: 'in_progress', assigneeId: 'p6', priority: 'medium', entityType: 'training', entityId: 'training-03', dueDaysFromNow: 15 },
+  { title: 'Review and approve BYOD policy', state: 'in_review', assigneeId: 'p1', priority: 'medium', entityType: 'policy', entityId: 'policy-07', dueDaysFromNow: 7 },
+  { title: 'Set up SIEM alerts for privileged access', state: 'todo', assigneeId: 'p8', priority: 'high', entityType: 'control', entityId: 'ctrl-010', dueDaysFromNow: 12 },
+  { title: 'Complete cloud security posture review', state: 'in_progress', assigneeId: 'p13', priority: 'medium', entityType: 'control', entityId: 'ctrl-019', dueDaysFromNow: 18 },
+  { title: 'Update data classification labels', state: 'todo', assigneeId: 'p11', priority: 'medium', entityType: 'control', entityId: 'ctrl-032', dueDaysFromNow: 25 },
+  { title: 'Prepare board security briefing', state: 'in_progress', assigneeId: 'p1', priority: 'high', entityType: 'report', entityId: 'rpt-01', dueDaysFromNow: 8 },
+  { title: 'Complete DR test procedure', state: 'todo', assigneeId: 'p3', priority: 'high', entityType: 'control', entityId: 'ctrl-023', dueDaysFromNow: 14 },
+  { title: 'Vendor questionnaire follow-up — HubSpot', state: 'todo', assigneeId: 'p12', priority: 'low', entityType: 'vendor', entityId: 'vendor-09', dueDaysFromNow: 21 },
+  { title: 'Implement rate limiting on public API', state: 'in_progress', assigneeId: 'p4', priority: 'high', entityType: 'control', entityId: 'ctrl-018', dueDaysFromNow: 6 },
+  { title: 'Update penetration test remediation plan', state: 'in_review', assigneeId: 'p8', priority: 'critical', entityType: 'risk', entityId: 'risk-027', dueDaysFromNow: 4 },
+  { title: 'Complete GDPR DPIA for new analytics', state: 'todo', assigneeId: 'p11', priority: 'high', entityType: 'control', entityId: 'ctrl-049', dueDaysFromNow: 15 },
+  { title: 'Review and close SOC 2 remediation findings', state: 'in_progress', assigneeId: 'p1', priority: 'critical', entityType: 'audit', entityId: 'audit-04', dueDaysFromNow: 10 },
+  { title: 'Deploy EDR solution to remaining endpoints', state: 'in_progress', assigneeId: 'p9', priority: 'medium', entityType: 'control', entityId: 'ctrl-024', dueDaysFromNow: 20 },
+  { title: 'Conduct phishing awareness training', state: 'todo', assigneeId: 'p15', priority: 'medium', entityType: 'training', entityId: 'training-02', dueDaysFromNow: 12 },
+  { title: 'Update encryption key rotation schedule', state: 'todo', assigneeId: 'p8', priority: 'medium', entityType: 'control', entityId: 'ctrl-034', dueDaysFromNow: 16 },
+  { title: 'Complete PCI-DSS gap analysis', state: 'done', assigneeId: 'p1', priority: 'high', entityType: 'audit', entityId: 'audit-05', dueDaysFromNow: -5 },
+  { title: 'Implement secrets management solution', state: 'in_progress', assigneeId: 'p9', priority: 'high', entityType: 'risk', entityId: 'risk-033', dueDaysFromNow: 14 },
+  { title: 'Set up automated access certification', state: 'todo', assigneeId: 'p5', priority: 'medium', entityType: 'control', entityId: 'ctrl-016', dueDaysFromNow: 22 },
+  { title: 'Review and update all security policies', state: 'todo', assigneeId: 'p14', priority: 'low', entityType: 'policy', entityId: 'policy-01', dueDaysFromNow: 45 },
+  { title: 'Complete vendor security assessments', state: 'in_progress', assigneeId: 'p12', priority: 'medium', entityType: 'vendor', entityId: 'vendor-05', dueDaysFromNow: 18 },
+  { title: 'Implement DMARC enforcement', state: 'todo', assigneeId: 'p8', priority: 'high', entityType: 'risk', entityId: 'risk-035', dueDaysFromNow: 10 },
+  { title: 'Prepare for ISO 27001 on-site assessment', state: 'todo', assigneeId: 'p7', priority: 'high', entityType: 'audit', entityId: 'audit-02', dueDaysFromNow: 20 },
+  { title: 'Complete container security scanning setup', state: 'in_progress', assigneeId: 'p9', priority: 'medium', entityType: 'control', entityId: 'ctrl-025', dueDaysFromNow: 12 },
+  { title: 'Update employee security handbook', state: 'todo', assigneeId: 'p14', priority: 'low', entityType: 'policy', entityId: 'policy-17', dueDaysFromNow: 30 },
+  { title: 'Investigate API key exposure incident', state: 'in_progress', assigneeId: 'p8', priority: 'critical', entityType: 'incident', entityId: 'inc-021', dueDaysFromNow: 2 },
+  { title: 'Respond to vendor security breach notification', state: 'in_progress', assigneeId: 'p12', priority: 'critical', entityType: 'incident', entityId: 'inc-024', dueDaysFromNow: 3 },
+  { title: 'Conduct ransomware incident response drill', state: 'todo', assigneeId: 'p15', priority: 'critical', entityType: 'incident', entityId: 'inc-025', dueDaysFromNow: 5 },
+  { title: 'Complete SOC 2 Type II audit evidence', state: 'in_progress', assigneeId: 'p2', priority: 'high', entityType: 'audit', entityId: 'audit-01', dueDaysFromNow: 14 },
+  { title: 'Implement WAF rule updates', state: 'todo', assigneeId: 'p9', priority: 'medium', entityType: 'control', entityId: 'ctrl-019', dueDaysFromNow: 15 },
+  { title: 'Review cloud billing anomaly', state: 'todo', assigneeId: 'p13', priority: 'medium', entityType: 'incident', entityId: 'inc-023', dueDaysFromNow: 7 },
+  { title: 'Update security metrics dashboard', state: 'todo', assigneeId: 'p2', priority: 'low', entityType: 'report', entityId: 'rpt-03', dueDaysFromNow: 10 },
+  { title: 'Complete quarterly risk register review', state: 'in_progress', assigneeId: 'p12', priority: 'high', entityType: 'risk', entityId: 'risk-001', dueDaysFromNow: 8 },
+  { title: 'Implement DLP monitoring rules', state: 'todo', assigneeId: 'p8', priority: 'medium', entityType: 'control', entityId: 'ctrl-032', dueDaysFromNow: 20 },
+  { title: 'Conduct business impact analysis update', state: 'todo', assigneeId: 'p3', priority: 'medium', entityType: 'control', entityId: 'ctrl-022', dueDaysFromNow: 25 },
+  { title: 'Review and approve data retention schedule', state: 'in_review', assigneeId: 'p11', priority: 'medium', entityType: 'policy', entityId: 'policy-06', dueDaysFromNow: 10 },
+  { title: 'Set up SSL certificate monitoring', state: 'done', assigneeId: 'p5', priority: 'high', entityType: 'control', entityId: 'ctrl-019', dueDaysFromNow: -2 },
+  { title: 'Complete employee offboarding audit', state: 'in_progress', assigneeId: 'p5', priority: 'high', entityType: 'control', entityId: 'ctrl-016', dueDaysFromNow: 5 },
+  { title: 'Update privacy policy for new features', state: 'todo', assigneeId: 'p6', priority: 'medium', entityType: 'policy', entityId: 'policy-16', dueDaysFromNow: 18 },
+  { title: 'Implement zero-trust network controls', state: 'todo', assigneeId: 'p13', priority: 'high', entityType: 'control', entityId: 'ctrl-019', dueDaysFromNow: 30 },
+  { title: 'Conduct red team exercise', state: 'todo', assigneeId: 'p8', priority: 'medium', entityType: 'control', entityId: 'ctrl-020', dueDaysFromNow: 35 },
+  { title: 'Complete GDPR consent management review', state: 'in_progress', assigneeId: 'p11', priority: 'medium', entityType: 'control', entityId: 'ctrl-046', dueDaysFromNow: 12 },
+  { title: 'Update incident timeline for recent incidents', state: 'todo', assigneeId: 'p15', priority: 'low', entityType: 'incident', entityId: 'inc-022', dueDaysFromNow: 7 },
+  { title: 'Review vendor SLA compliance', state: 'todo', assigneeId: 'p12', priority: 'low', entityType: 'vendor', entityId: 'vendor-01', dueDaysFromNow: 20 },
+  { title: 'Implement automated compliance reporting', state: 'in_progress', assigneeId: 'p2', priority: 'medium', entityType: 'control', entityId: 'ctrl-011', dueDaysFromNow: 25 },
+  { title: 'Complete security culture survey analysis', state: 'todo', assigneeId: 'p1', priority: 'low', entityType: 'report', entityId: 'rpt-05', dueDaysFromNow: 15 },
+  { title: 'Set up anomaly detection for admin actions', state: 'in_progress', assigneeId: 'p8', priority: 'high', entityType: 'control', entityId: 'ctrl-010', dueDaysFromNow: 10 },
+  { title: 'Review and update backup procedures', state: 'todo', assigneeId: 'p3', priority: 'medium', entityType: 'control', entityId: 'ctrl-023', dueDaysFromNow: 16 },
+  { title: 'Complete PCI-DSS SAQ renewal', state: 'done', assigneeId: 'p1', priority: 'high', entityType: 'audit', entityId: 'audit-05', dueDaysFromNow: -10 },
+  { title: 'Implement cookie consent management', state: 'in_progress', assigneeId: 'p11', priority: 'medium', entityType: 'control', entityId: 'ctrl-046', dueDaysFromNow: 8 },
+  { title: 'Conduct table-top incident response exercise', state: 'todo', assigneeId: 'p15', priority: 'high', entityType: 'training', entityId: 'training-06', dueDaysFromNow: 14 },
+  { title: 'Update vendor risk assessment questionnaires', state: 'todo', assigneeId: 'p12', priority: 'low', entityType: 'vendor', entityId: 'vendor-09', dueDaysFromNow: 25 },
+  { title: 'Complete monthly vulnerability report', state: 'todo', assigneeId: 'p8', priority: 'medium', entityType: 'report', entityId: 'rpt-04', dueDaysFromNow: 5 },
+  { title: 'Implement just-in-time access for production', state: 'in_progress', assigneeId: 'p9', priority: 'high', entityType: 'control', entityId: 'ctrl-015', dueDaysFromNow: 12 },
+];
+
+export const tasks: Task[] = taskDefs.map((def, i) => ({
+  id: `task-${String(i + 1).padStart(3, '0')}`,
+  title: def.title,
+  state: def.state,
+  assigneeId: def.assigneeId,
+  priority: def.priority,
+  entityType: def.entityType,
+  entityId: def.entityId,
+  dueDate: new Date(Date.now() + def.dueDaysFromNow * 86400000).toISOString(),
+  activity: [],
+  createdAt: new Date(Date.now() - (60 + i * 3) * 86400000).toISOString(),
+  updatedAt: new Date(Date.now() - (5 + i) * 86400000).toISOString(),
+  createdBy: 'p1',
+}));

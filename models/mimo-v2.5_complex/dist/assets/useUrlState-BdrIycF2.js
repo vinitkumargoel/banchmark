@@ -1,0 +1,1 @@
+import{I as e,L as t,R as n}from"./index-COZ9izir.js";var r=n(t(),1);function i({param:t,defaultValue:n,parse:i}){let[a,o]=e();return[(0,r.useMemo)(()=>{let e=a.get(t);return e?i?i(e):e:n},[a,t,n,i]),(0,r.useCallback)(e=>{o(r=>{let i=new URLSearchParams(r);return e===n?i.delete(t):i.set(t,e),i})},[o,t,n])]}export{i as t};
